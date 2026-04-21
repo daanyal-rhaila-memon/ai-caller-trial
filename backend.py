@@ -114,6 +114,11 @@ async def request_validation_error_handler(
     )
 
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
+
 def _slot_end(start: dt.datetime) -> dt.datetime:
     return start + APPOINTMENT_DURATION
 
@@ -442,4 +447,5 @@ def get_all_appointments(db: Session = Depends(get_db)):
 
 
 if __name__ == "__main__":
-    uvicorn.run("backend:app", host="127.0.0.1", port=4444, reload=True)
+    # uvicorn.run("backend:app", host="127.0.0.1", port=4444, reload=True)
+    uvicorn.run("backend:app", host="0.0.0.0", port=8000, reload=True)
