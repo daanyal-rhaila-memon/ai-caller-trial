@@ -438,7 +438,7 @@ def get_all_appointments(db: Session = Depends(get_db)):
     result = db.execute(
         select(Appointment)
         .options(joinedload(Appointment.patient), joinedload(Appointment.doctor))
-        .order_by(Appointment.start_time.asc())
+        .order_by(Appointment.id.asc())
     )
     return [
         _build_appointment_response(appointment)
